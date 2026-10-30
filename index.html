@@ -301,7 +301,7 @@ function drawKey() {
 }
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function tipData(r, title, body) { return encodeURIComponent(JSON.stringify({ t: title, b: body, s: r.src + ' · ' + r.level })); }
+function tipData(r, title, body, noSrc) { return encodeURIComponent(JSON.stringify({ t: title, b: body, s: noSrc ? '' : r.src + ' · ' + r.level })); }
 
 function drawChart() {
   Y0 = showHist ? 2012 : 2025;
@@ -352,7 +352,7 @@ function drawChart() {
       Object.entries(seen).forEach(([yr, ts]) => {
         const lab = ts.map(t => "'" + String(t.v).slice(2)).join(' ');
         const body = ts.map(t => esc(t.n)).join('<br>');
-        o += `<g class="mark" tabindex="0" data-tip="${tipData(r, 'Earlier plan · ' + (ts[0].lbl || yr), body)}"><circle cx="${x(+yr)}" cy="${ty}" r="11" fill="transparent"/><circle cx="${x(+yr)}" cy="${ty}" r="4.5" fill="${surf}" stroke="${mut}" stroke-width="1.5"/></g>`;
+        o += `<g class="mark" tabindex="0" data-tip="${tipData(r, 'Earlier plan · ' + (ts[0].lbl || yr), body, true)}"><circle cx="${x(+yr)}" cy="${ty}" r="11" fill="transparent"/><circle cx="${x(+yr)}" cy="${ty}" r="4.5" fill="${surf}" stroke="${mut}" stroke-width="1.5"/></g>`;
         o += `<text x="${x(+yr) + (ts[0].ldx || 0)}" y="${ty + 14}" text-anchor="middle" font-size="10.5" fill="${mut}">${lab}</text>`;
       });
       const prev = r.trail[r.trail.length - 1], cur = r.open ? null : headline(r);
@@ -421,7 +421,7 @@ function drawUnplotted() { $('#unplotted').innerHTML = UNPLOTTED.filter(([a]) =>
 const tip = $('#tip');
 function showTip(el, cx, cy) {
   const d = JSON.parse(decodeURIComponent(el.dataset.tip));
-  tip.innerHTML = `<b>${esc(d.t)}</b>${d.b}<div class="src">${esc(d.s)}</div>`;
+  tip.innerHTML = `<b>${esc(d.t)}</b>${d.b}${d.s ? `<div class="src">${esc(d.s)}</div>` : ''}`;
   tip.hidden = false;
   const r = tip.getBoundingClientRect();
   let lx = cx + 14, ly = cy + 14;
