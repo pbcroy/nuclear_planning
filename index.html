@@ -103,6 +103,7 @@ footer { font-size: 12.5px; color: var(--muted); max-width: 100ch; }
         <li><b>First year in model</b> is when the plan lets its model choose that technology. It can fall after a named project (TVA, I&amp;M), because site-specific projects are entered separately from generic options.</li>
         <li><b>Dashed span</b>: the plan gives a window or a "by" year but not unit-by-unit dates.</li>
         <li><b>Track record</b>: plants completed or abandoned since 2016, with the schedules in force at earlier dates. Toggle it off to return to the 2025–2048 view.</li>
+        <li><b>Scope</b>: utilities’ plans of record, plus utilities’ signed purchases or ownership of specific projects with a target year. Undated utility initiatives, and developer-led projects at plotted sites, are listed under “not plotted.” Developer or industrial projects with no utility owner or buyer are out of scope. Coverage is not exhaustive.</li>
         <li>Rows whose plan line ends in <span class="chip">press</span> rest on news coverage or company statements, not the plan document.</li>
       </ul>
     </div>
@@ -153,9 +154,13 @@ const ROWS = [
     elig: 2033, units: [2032], window: [2032, 2040], by: 2040,
     trail: [ { y: 2032, v: 2022, n: 'Feb 2022 New Nuclear Program: first Clinch River SMR in the 2032 timeframe' },
              { y: 2033, v: 2024, n: 'Draft 2025 IRP (Sep 2024): first 285 MW SMR in 2033 in every portfolio that adds nuclear; up to 1 GW by 2035; none in the baseline strategy outside the high-growth scenario' } ],
-    note: 'First unit is the Clinch River BWRX-300: construction permit issued Sep 29, 2026 (the first for a BWRX-300); TVA has projected commissioning in 2032 and the partners target the early 2030s. The IRP adds up to 5 GW of nuclear by 2040. The 2019 IRP recommended no new nuclear (SMRs only where forced in).',
+    note: 'First unit is the Clinch River BWRX-300: construction permit issued Sep 29, 2026 (the first for a BWRX-300); TVA has projected commissioning in 2032 and the partners target the early 2030s. The IRP adds up to 5 GW of nuclear by 2040. The 2019 IRP recommended no new nuclear (SMRs only where forced in). TVA also has a collaborative agreement with ENTRA1 Energy for up to 6 GW of NuScale SMRs (Sep 2025; no timeline or power purchase stated) and a power purchase agreement for Kairos Hermes 2 (row below).',
     eligNote: 'Generic light-water SMRs open to the IRP model from 2033; advanced PWR from 2039; Gen IV SMR from 2041; one build per year.',
     src: 'TVA Final 2026 IRP Vol. 1, pp. 14, 53; Clinch River: Industrial Info (May 2025), ANS (Sep 29, 2026)', url: 'https://tva-azr-eastus-cdn-ep-tvawcm-prd.azureedge.net/cdn-tvawcma/docs/default-source/environment/environmental-stewardship/integrated-resource-plan/2026-final-irp/final-2026-irp-(vol-1).pdf?sfvrsn=f9e7519b_3', level: 'Plan document (first-unit date from press)' },
+  { org: 'Tennessee Valley Authority', tech: 'Advanced (Kairos Hermes 2) · purchase', type: 'adv', plan: 'PPA with Kairos and Google · Aug 18, 2025', mw: '50 MW (purchase)', press: true,
+    units: [2030], fresh: 'first contracted purchase',
+    note: 'TVA is "the first U.S. utility to sign a PPA to buy electricity from an advanced, GEN IV reactor": up to 50 MW from Kairos Power\'s Hermes 2 plant in Oak Ridge, Tenn., scheduled to begin operations in 2030. Kairos raised the plant\'s output from 28 MW for the deal. Treated like PacifiCorp\'s Natrium purchase: a utility buying a specific project\'s output.',
+    src: 'Google, Kairos Power and TVA joint announcement (Aug 18, 2025)', url: 'https://www.kairospower.com/updates/google-kairos-power-tva-collaborate-to-meet-americas-growing-energy-needs', level: 'Company release' },
   { org: 'Indiana Michigan Power (AEP)', tech: 'SMR', type: 'smr', plan: '2024 Indiana IRP · filed Mar 28, 2025', mw: '600 MW (2 × 300)',
     elig: 2037, units: [2036, 2037], fresh: '2021 IRP had none',
     note: 'Preferred Portfolio: SMRs at the Rockport site in 2036 and 2037. Also selects Cook license renewal (2035, 2038). The 2021 IRP had no nuclear and assumed Cook retires in 2034 and 2037.',
@@ -249,7 +254,10 @@ const ROWS = [
     src: 'SCE&G 2009 10-K; SCANA Q2 2017 10-Q and Jul 31, 2017 8-K; Federal Register (Mar 13, 2019); Santee Cooper (Jun 30, 2026)', url: 'https://www.sec.gov/Archives/edgar/data/754737/000075473717000043/july31announcement.htm', level: 'SEC filings; Federal Register; Santee Cooper release' },
 ];
 const UNPLOTTED = [
+  ['New York Power Authority', 'state-directed plan for at least 1 GW upstate; host community due in 2026, master plan by end-2026, no in-service year'],
+  ['TVA and ENTRA1 Energy (NuScale)', 'collaborative agreement for up to 6 GW of SMRs; no timeline or power purchase stated'],
   ['Santee Cooper / Brookfield (V.C. Summer 2–3)', 'completion of two AP1000s; decision package due by 2028, no in-service year'],
+  ['Holtec Pioneer 1–2 (Palisades)', 'two SMR-300s in NRC review, planned for the early 2030s; developer-led with no utility buyer announced, so outside the plotted scope'],
   ['FPL', 'Turkey Point 6 & 7 kept beyond each 10-year plan window; SMR early site permit work 2026–2027'],
   ['APS, SRP and TEP', 'joint siting study; SMR or large design'],
   ['NPPD and partners', 'four SMR sites shortlisted; consortium up to 2,000 MW'],
