@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Where new nuclear sits in US utilities’ latest resource plans, how first-unit dates have shifted since 2016, and how the last three large-reactor projects turned out. Compiled from public filings; as of October 30, 2026.">
+<meta name="description" content="Where new nuclear sits in US utilities’ latest resource plans, how first-unit dates have shifted since 2016, and how the last three large-reactor projects turned out. Compiled from public filings; as of November 30, 2026.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="New nuclear: what utilities are planning, and when">
-<meta property="og:description" content="Where new nuclear sits in US utilities’ latest resource plans, how first-unit dates have shifted since 2016, and how the last three large-reactor projects turned out. Compiled from public filings; as of October 30, 2026.">
+<meta property="og:description" content="Where new nuclear sits in US utilities’ latest resource plans, how first-unit dates have shifted since 2016, and how the last three large-reactor projects turned out. Compiled from public filings; as of November 30, 2026.">
 <meta property="og:url" content="https://pbcroy.github.io/nuclear_planning/">
 <meta property="og:image" content="https://pbcroy.github.io/nuclear_planning/og-image.png">
 <link rel="canonical" href="https://pbcroy.github.io/nuclear_planning/">
@@ -79,7 +79,7 @@ footer { font-size: 12.5px; color: var(--muted); max-width: 100ch; }
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">US nuclear utility planning analysis · as of October 30, 2026</div>
+    <div class="eyebrow">US nuclear utility planning analysis · as of November 30, 2026</div>
     <h1>New nuclear: what utilities are planning, and when</h1>
     <p class="lede">This analysis tracks where new nuclear fits into utilities’ latest resource plans and project updates, with one row per utility and technology. Hollow circles mark the first-unit dates projected in earlier plans, showing how expectations have shifted. An IRP selection remains a planning assumption—not a commitment to build. For context, the rows at the bottom compare the schedules and actual outcomes of the last three large-reactor projects.</p>
   </header>
@@ -224,8 +224,8 @@ const ROWS = [
     shift: { a: '~+13 months vs Dec 2025', b: '+1.6 yrs vs 2023' },
     trail: [ { y: 2025.6, v: 2023, lbl: 'Aug 2025', n: 'Oct 2023: August 2025 restart target' },
              { y: 2026.15, v: 2025, lbl: 'early 2026', n: 'Dec 2025: pushed to early 2026 (grid reconnection by end of February, missed). Sep 28, 2026: reported delayed indefinitely after a fuel-assembly incident.' } ],
-    note: 'Holtec target: power sales to the grid contractually targeted by March 2027. Oct 26: the tilted fuel assembly was removed and refuelling of the 204-assembly core resumed; Holtec says the plant remains on track. Oct 29: Energy Secretary Wright said restart could come by late November and before year-end, but Holtec gave no date of its own. Restart still needs NRC clearance, then several weeks of power ascension.',
-    src: 'Nuclear Engineering International (Oct 26, 2026); Michigan Public (Oct 29, 2026)', url: 'https://www.neimagazine.com/news/palisades-resolves-fuel-assembly-setback/', level: 'Secondary press' },
+    note: 'Holtec target: power sales to the grid contractually targeted by March 2027. Oct 26: the tilted fuel assembly was removed and refuelling of the 204-assembly core resumed; Holtec says the plant remains on track. Oct 29: Energy Secretary Wright said restart could come by late November and before year-end, but Holtec gave no date of its own. As of Nov 19 the core was loaded but the plant was not generating power. An NRC inspection found a "chilled work environment" in the quality assurance and supply chain departments; Holtec\'s response plan, submitted to the NRC, runs worker interviews in December, a report in January and follow-up in February. Restart still needs NRC clearance, then several weeks of power ascension.',
+    src: 'Nuclear Engineering International (Oct 26, 2026); Michigan Public (Oct 29 and Nov 19, 2026)', url: 'https://www.neimagazine.com/news/palisades-resolves-fuel-assembly-setback/', level: 'Secondary press' },
   { section: 'Track record: built or abandoned since 2016', hist: true },
   { hist: true, org: 'Georgia Power & co-owners (Vogtle 3–4)', tech: 'Large light-water (AP1000) · in service', type: 'lwr', plan: 'Commercial operation Jul 31, 2023 and Apr 29, 2024', mw: '2,234 MW (2 × 1,117)',
     units: [2023.58, 2024.33], ulabel: 'Jul 2023 · Apr 2024', ulbls: ['Unit 3 · in service Jul 31, 2023', 'Unit 4 · in service Apr 29, 2024'],
@@ -254,10 +254,10 @@ const ROWS = [
     src: 'SCE&G 2009 10-K; SCANA Q2 2017 10-Q and Jul 31, 2017 8-K; Federal Register (Mar 13, 2019); Santee Cooper (Jun 30, 2026)', url: 'https://www.sec.gov/Archives/edgar/data/754737/000075473717000043/july31announcement.htm', level: 'SEC filings; Federal Register; Santee Cooper release' },
 ];
 const UNPLOTTED = [
-  ['New York Power Authority', 'state-directed plan for at least 1 GW upstate; host community due in 2026, master plan by end-2026, no in-service year'],
+  ['New York Power Authority', 'state-directed plan for at least 1 GW upstate, the first step toward the 5 GW in New York\'s Advanced Nuclear Master Plan (released Nov 18, 2026); 10 developers qualified Nov 12; host community, technology and development partner to be chosen "in the coming months"; no in-service year'],
   ['TVA and ENTRA1 Energy (NuScale)', 'collaborative agreement for up to 6 GW of SMRs; no timeline or power purchase stated'],
   ['Santee Cooper / Brookfield (V.C. Summer 2–3)', 'completion of two AP1000s; decision package due by 2028, no in-service year'],
-  ['Holtec Pioneer 1–2 (Palisades)', 'two SMR-300s in NRC review, planned for the early 2030s; developer-led with no utility buyer announced, so outside the plotted scope'],
+  ['Holtec Pioneer 1–2 (Palisades)', 'two SMR-300s, planned for the early 2030s; second and final part of the phased construction permit application received by the NRC Sep 30, 2026 (Federal Register, Nov 24, 2026); developer-led with no utility buyer announced, so outside the plotted scope'],
   ['FPL', 'Turkey Point 6 & 7 kept beyond each 10-year plan window; SMR early site permit work 2026–2027'],
   ['APS, SRP and TEP', 'joint siting study; SMR or large design'],
   ['NPPD and partners', 'four SMR sites shortlisted; consortium up to 2,000 MW'],
@@ -335,7 +335,7 @@ function drawChart() {
     if (major || y === Y0) o += `<text x="${x(y)}" y="${top - 14}" text-anchor="middle" font-size="12.5" fill="${ink2}" font-weight="${major ? 600 : 400}">${y}</text>`;
   }
   o += `<text x="${W - R + 18}" y="${top - 14}" font-size="12" fill="${mut}" font-weight="600" letter-spacing="0.04em">SHIFT · MW</text>`;
-  const nowX = x(2026 + 9.97/12);
+  const nowX = x(2026 + 10.97/12);
   o += `<line x1="${nowX}" y1="${top - 6}" x2="${nowX}" y2="${H - 6}" stroke="${css('--teal')}" stroke-width="1.2" stroke-dasharray="2 3"/>`;
   o += `<text x="${nowX + 4}" y="${top - 2}" font-size="11" fill="${css('--teal')}">today</text>`;
   let yy = top;
